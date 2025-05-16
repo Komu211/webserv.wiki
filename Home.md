@@ -1,5 +1,5 @@
 Welcome to the webserv wiki!
 
-* Workflow
+* [Workflow](https://github.com/Komu211/webserv/wiki/Workflow)
 * TODO
 * Resources

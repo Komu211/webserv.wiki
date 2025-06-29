@@ -20,5 +20,10 @@
 ## Commit messages 
 * **NEED TO CONTAIN EMOJIS**
 
+## Comments
+* Ideally add more comments for making it easier for others to understand
+* If unsure, lean towards too many than too few
+* Also after `#include <>` (e.g., name of function/macro used from the header), unless obvious such as `#include <vector>`
+
 ## Wiki
 * Feel free to add whatever you find useful

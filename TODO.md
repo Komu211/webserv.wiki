@@ -36,7 +36,7 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 | index                | yes          | yes          | yes      | inherited or index.html | no limit                |
 | cgi_handler          | yes          | no           | yes      | inherited or none       | 2 (ext and interpreter) |
 | limit_except         | no           | no           | yes      | GET POST DELETE         | no limit                |
-| upload_store         | no           | no           | yes      | -                       | 1                       |
+| upload_store         | no           | no           | yes      | ./uploads               | 1                       |
 | return               | no           | no           | yes      | -                       | 1 or 2 (code URL)       |
 
 </details>

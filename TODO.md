@@ -1,7 +1,7 @@
 # TODO
 
 <details>
-<summary>Parsing configuration file and setting configuration values for different contexts</summary>
+<summary>(Done)Parsing configuration file and setting configuration values for different contexts</summary>
 
 Unlike NGINX, there is no `http` context for Webserv. `server` directives must be in the "global" context.
 
@@ -13,7 +13,7 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
   * If multiple servers have the same server_name, allow it but warn that they will be considered one server
   * Allowed directives inside server context:
 
-| directive            | mult allowed | dups allowed | optional | default             | num args                           |
+| directive            | multiple allowed | duplicates allowed | optional | default             | num args                           |
 | -------------------- | ------------ | ------------ | -------- | ------------------- | ---------------------------------- |
 | listen               | yes          | no           | yes      | INADDR_ANY:http     | 1                                  |
 | server_name          | yes          | no           | yes      | ""                  | no limit                           |
@@ -28,7 +28,7 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 * `location` context
   * Allowed directives inside location context:
 
-| directive            | mult allowed | dups allowed | optional | default                 | num args                |
+| directive            | multiple allowed | duplicates allowed | optional | default                 | num args                |
 | -------------------- | ------------ | ------------ | -------- | ----------------------- | ----------------------- |
 | root                 | no           | no           | yes      | inherited or "html"     | 1                       |
 | autoindex            | no           | no           | yes      | inheritied or off       | 1 (on/off)              |
@@ -41,9 +41,30 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 
 </details>
 
-<details>
-<summary>Parsing request messages and generating response messages</summary>
+## HTTP messages
 
+* Should follow HTTP/1.1 syntax (use NGINX for comparison and benchmark)
 * Follow [Anatomy of an HTTP message](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages#anatomy_of_an_http_message).
 * Keep in mind things like case (in)sensitivity (e.g., header name is **case-insensitive**) and that line separator is CRLF.
-</details>
+
+### Parsing of incoming request messages
+* We need to at least respond appropriately to requests with GET, POST, and DELETE methods
+* We can define an appropriate response if some other method is requested
+
+### Incoming request routing logic
+* Determine which request refers to which `ServerConfig`. If no `ServerConfig` matches, use the default (first one) for that host:port/fd.
+* Map currently active client fds to `server_name`s. It is valid for two or more `ServerConfig`s to have the same server name, as long as they are listening on different `host:port`. If they are listening on the same `host:port` and have the same server name, we just match the first `ServerConfig` and ignore the rest.
+* Request routing also has to consider `LocationConfig`, which defines rules depending on the URI requested within each `ServerConfig`.
+
+
+### Generating response messages
+* Based on what the request asks for and the global/server/location config that applies, generate a corresponding response to send back to the client.
+* This mostly involves sending back file contents (HTML) but we need to also handle client uploads and CGI.
+* Upload storage location can be defined in the configuration file (default is `./uploads`).
+
+## CGI
+
+* This will require creating child processes to execute the requested file type
+* Config file can have the `cgi_handler`directive (to be implemented) that will specify the extension and path to interpreter, e.g., `cgi_handler .php /usr/bin/php-cgi;` or `cgi_handler .py /usr/bin/python3;`
+* Then our program will create a child process to execute the files with the interpreter
+* (still need to better figure out how this part works)

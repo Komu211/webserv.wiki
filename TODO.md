@@ -43,6 +43,9 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 
 ## HTTP messages
 
+<details>
+<summary>Info (click to expand)</summary>
+
 * Should follow HTTP/1.1 syntax (use NGINX for comparison and benchmark)
 * Follow [Anatomy of an HTTP message](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages#anatomy_of_an_http_message).
 * Keep in mind things like case (in)sensitivity (e.g., header name is **case-insensitive**) and that line separator is CRLF.
@@ -61,6 +64,19 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 * Based on what the request asks for and the global/server/location config that applies, generate a corresponding response to send back to the client.
 * This mostly involves sending back file contents (HTML) but we need to also handle client uploads and CGI.
 * Upload storage location can be defined in the configuration file (default is `./uploads`).
+
+</details>
+
+### Current status
+
+* Handling of GET requests is more or less done.
+* Handling of POST and DELETE requests needs to be implemented.
+  * First thing to check in handling of each of these methods (just like GET) is that these methods are allowed in the current context: `_effective_config->getLimitExcept()` set empty means all methods are allowed. If it's not empty, only the method names in the set are allowed (they are lowercase strings).
+  * Second thing to ensure (just like GET) that if the requested URI is marked for redirection (`_effective_config->getReturn().first != -1`), the request cannot proceed and must be redirected similar to GET.
+  * Ensure that body size of POST request (i.e., uploads in our case) is not greater than `client_max_body_size` set in the `_effective_config`.
+  * For uploads, don't load entire body into memory - stream directly to disk.
+  * `HTTPRequest::getMIMEtype` function will definitely come in handy.
+  * Sanitize filename so that the user cannot e.g. send `filename="../../../etc/passwd"` (path traversal attack). Sanitization logic should at a minimum strip all directory information (slashes, backslashes, `..`, etc.), keeping only the base filename. 
 
 ## CGI
 

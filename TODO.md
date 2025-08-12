@@ -80,7 +80,29 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 
 ## CGI
 
-* This will require creating child processes to execute the requested file type
-* Config file can have the `cgi_handler`directive (to be implemented) that will specify the extension and path to interpreter, e.g., `cgi_handler .php /usr/bin/php-cgi;` or `cgi_handler .py /usr/bin/python3;`
-* Then our program will create a child process to execute the files with the interpreter
-* (still need to better figure out how this part works)
+<details>
+<summary>Info (click to expand)</summary>
+
+Config file allows the `cgi_handler` directive that specifies the extension and path to interpreter, e.g., `cgi_handler .php /usr/bin/php-cgi;` or `cgi_handler .py /usr/bin/python3;`. No `cgi_handler` directive means server will not execute any CGI.
+
+When CGI is enabled, the server does this:
+
+1.  **Receives a request** for a resource it knows is a CGI script (e.g., `/scripts/hello.py`).
+2.  **Prepares an environment** for the script, packing all the request details (method, headers, query string, etc.) into environment variables.
+3.  **Executes the script** using the configured interpreter (e.g., `/usr/bin/python3`).
+4.  **Pipes the request body** (if any, like from a POST) to the script's standard input (`stdin`).
+5.  **Reads the script's standard output** (`stdout`). This output contains the response headers and body that the server should send back to the client.
+6.  **Waits for the script to terminate** and cleans up.
+
+</details>
+
+### Current status
+
+* CGI is working now.
+* A python script `hello.py` has been included in the the demo website and can be tested in the browser.
+* The problem is that this makes the server technically non-blocking:
+  * If we make the pipes to and from CGI child process non-blocking, the server will move on without waiting for CGI to finish processing, since CGI scripts are generally slower than our C++ server.
+  * The current implementation works perfectly fine in normal circumstances, but if a CGI scripts decides to freeze or sleep, it will hang up our entire server.
+  * Not sure how big of a problem this is and whether others have solved it in their webserv.
+  * It can be solved by adding pipes to and from CGI to `poll`, and reading/writing in chunks when `poll` says they are ready. But this will require major refactoring of the entire request handing logic.
+  * It can also potentially be solved by multithreading, which might or might not be simpler.

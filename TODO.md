@@ -100,7 +100,7 @@ When CGI is enabled, the server does this:
 
 * CGI is working now.
 * A python script `hello.py` has been included in the the demo website and can be tested in the browser.
-* The problem is that this makes the server technically non-blocking:
+* The problem is that this makes the server technically blocking:
   * If we make the pipes to and from CGI child process non-blocking, the server will move on without waiting for CGI to finish processing, since CGI scripts are generally slower than our C++ server.
   * The current implementation works perfectly fine in normal circumstances, but if a CGI scripts decides to freeze or sleep, it will hang up our entire server.
   * Not sure how big of a problem this is and whether others have solved it in their webserv.

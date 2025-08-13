@@ -67,6 +67,12 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 
 </details>
 
+### Todo
+
+* GET:
+  * Parse/remove query string before determining file/directory to serve
+  * Sanitize file names and paths
+
 ### Current status
 
 * Handling of GET requests is more or less done.
@@ -96,6 +102,10 @@ When CGI is enabled, the server does this:
 
 </details>
 
+### Todo
+* Parse script name properly (for `SCRIPT_NAME` env variable) if the requested resource is a directory
+* Sanitize absolute paths
+
 ### Current status
 
 * CGI is working now.
@@ -106,3 +116,4 @@ When CGI is enabled, the server does this:
   * Not sure how big of a problem this is and whether others have solved it in their webserv.
   * It can be solved by adding pipes to and from CGI to `poll`, and reading/writing in chunks when `poll` says they are ready. But this will require major refactoring of the entire request handing logic.
   * It can also potentially be solved by multithreading, which might or might not be simpler.
+  * Or we can simply pass reference to Server object or use a global variable

@@ -109,8 +109,9 @@ When CGI is enabled, the server does this:
 </details>
 
 ### Todo
-* Parse script name properly (for `SCRIPT_NAME` env variable) if the requested resource is a directory
-* Sanitize absolute paths
+* For handling of POST, DELETE, and ERROR requests, implement non-blocking read/writes and CGI (similar to GET)
+  * Also complete their `continuePrevious` function like GET
+  * If query parsing is needed, `splitUriIntoPathAndQuery` is available in utils
 
 ### Current status
 

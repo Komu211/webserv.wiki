@@ -116,12 +116,7 @@ When CGI is enabled, the server does this:
 
 ### Current status
 
-* CGI is working now.
+* CGI for GET is now complete.
+* It uses non-blocking reads and writes.
+* Similar logic can be used for POST, DELETE, and ERROR requests.
 * A python script `hello.py` has been included in the the demo website and can be tested in the browser.
-* The problem is that this makes the server technically blocking:
-  * If we make the pipes to and from CGI child process non-blocking, the server will move on without waiting for CGI to finish processing, since CGI scripts are generally slower than our C++ server.
-  * The current implementation works perfectly fine in normal circumstances, but if a CGI scripts decides to freeze or sleep, it will hang up our entire server.
-  * Not sure how big of a problem this is and whether others have solved it in their webserv.
-  * It can be solved by adding pipes to and from CGI to `poll`, and reading/writing in chunks when `poll` says they are ready. But this will require major refactoring of the entire request handing logic.
-  * It can also potentially be solved by multithreading, which might or might not be simpler.
-  * Or we can simply pass reference to Server object or use a global variable

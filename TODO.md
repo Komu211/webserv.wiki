@@ -3,6 +3,7 @@
 ## Overall before finalizing
 
 * Stress test the server with [Siege](https://github.com/JoeDog/siege), etc.
+* Ensure no fds are leaking (`valgrind --track-fds=yes`)
 * Remove unnecessary print statements during the server operation
 * Search for any comments with "TODO" or "// !"
 

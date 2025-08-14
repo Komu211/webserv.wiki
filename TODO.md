@@ -1,5 +1,11 @@
 # TODO
 
+## Overall before finalizing
+
+* Remove unnecessary print statements during the server operation#
+* Search for any comments with "TODO" or "// !"
+* Stress test the server with [Siege](https://github.com/JoeDog/siege), etc.
+
 <details>
 <summary>(Done)Parsing configuration file and setting configuration values for different contexts</summary>
 

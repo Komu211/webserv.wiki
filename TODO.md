@@ -110,9 +110,15 @@ When CGI is enabled, the server does this:
 </details>
 
 ### Todo
-* For handling of POST, DELETE, and ERROR requests, implement non-blocking read/writes and CGI (similar to GET)
+* For handling of POST, DELETE, and ERROR requests, implement **non-blocking read/writes** and **CGI** (similar to GET)
   * Also complete their `continuePrevious` function like GET
   * If query parsing is needed, `splitUriIntoPathAndQuery` is available in utils
+* For POST:
+  * For uploads, our code is currently saving the entire request body as file contents, which is the wrong default behavior.
+  * Saving to file directly should only be done if the `Content-Type` is `application/octet-stream` (non very common).
+  * The most common `Content-Type` for POST requests is `multipart/form-data` which has a special format that needs to be parsed, to get file data, file name, description, etc.
+  * Also, unlike GET, the URI represents an **endpoint that will process the data you are sending**. `POST /submit-form HTTP/1.1` doesn't mean there's a file or directory named `submit-form`. It means there is a piece of logic on the server, associated with the `/submit-form` path, that knows what to do with the incoming form data.
+    * POST requests should only be allowed for certain URIs. Currently, our server is accepting on any URI.
 
 ### Current status
 

@@ -7,6 +7,11 @@
 * Remove unnecessary print statements during the server operation
 * Search for any comments with "TODO" or "// !"
 
+## To discuss
+
+* The subject says that using `fcntl()` is allowed (only on macOS), but "only with the following flags `F_SETFL`, `O_NONBLOCK` and, `FD_CLOEXEC`. Any other flag is forbidden."
+  * **But we are using `F_GETFL`, in `Socket.cpp`, `utils.cpp`, and `CGISubprocess.cpp`.**
+
 <details>
 <summary>(Done)Parsing configuration file and setting configuration values for different contexts</summary>
 

@@ -77,8 +77,8 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 ### Todo
 
 * GET:
-  * Parse/remove query string before determining file/directory to serve
-  * Sanitize file names and paths
+  * (Done)Parse/remove query string before determining file/directory to serve
+  * (Done?)Sanitize file names and paths
 
 ### Current status
 

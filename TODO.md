@@ -7,6 +7,7 @@
 * Ensure no forbidden functions are used
 * Remove unnecessary print statements during the server operation
 * Search for any comments with "TODO" or "// !"
+* Test whether internal redirections are working as expected, also if their are coming from CGI
 
 ## To discuss
 

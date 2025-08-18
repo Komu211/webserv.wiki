@@ -153,6 +153,10 @@ When CGI is enabled, the server does this:
   * The most common `Content-Type` for POST requests is `multipart/form-data` which has a special format that needs to be parsed, to get file data, file name, description, etc.
   * Also, unlike GET, the URI represents an **endpoint that will process the data client is sending**. `POST /submit-form HTTP/1.1` doesn't mean there's a file or directory named `submit-form`. It means there is a piece of logic on the server, associated with the `/submit-form` path, that knows what to do with the incoming form data.
     * POST requests should only be allowed for certain URIs. Currently, our server is accepting on any URI.
+* For DELETE:
+  * The URI represent the path to resource that needs to be deleted.
+  * We can for example allow deleting only for files that are in the directory set as `upload_store`.
+  * So `HTTP/1.1 DELETE /uploads/photo123.jpg` is a valid request (if the file exists), but `HTTP/1.1 DELETE /` or `HTTP/1.1 DELETE /uploads` should get error.
 
 ### Current status
 

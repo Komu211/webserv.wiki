@@ -96,6 +96,35 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
   * `HTTPRequest::getMIMEtype` function will definitely come in handy.
   * Sanitize filename so that the user cannot e.g. send `filename="../../../etc/passwd"` (path traversal attack). Sanitization logic should at a minimum strip all directory information (slashes, backslashes, `..`, etc.), keeping only the base filename. 
 
+<details>
+<summary>Relevant quotes from RFC (click to expand)</summary>
+
+[7.2.1](https://datatracker.ietf.org/doc/html/rfc2616#section-7.2.1) Type
+
+>   When an entity-body is included with a message, the data type of that
+>   body is determined via the header fields Content-Type and Content-
+>   Encoding. These define a two-layer, ordered encoding model:
+>
+>       entity-body := Content-Encoding( Content-Type( data ) )
+>
+>   Content-Type specifies the media type of the underlying data.
+>   Content-Encoding may be used to indicate any additional content
+>   codings applied to the data, usually for the purpose of data
+>   compression, that are a property of the requested resource. There is
+>   no default encoding.
+>
+>   Any HTTP/1.1 message containing an entity-body SHOULD include a
+>   Content-Type header field defining the media type of that body. If
+>   and only if the media type is not given by a Content-Type field, the
+>   recipient MAY attempt to guess the media type via inspection of its
+>   content and/or the name extension(s) of the URI used to identify the
+>   resource. If the media type remains unknown, the recipient SHOULD
+>   treat it as type "application/octet-stream".
+
+Also see [Form-based File Upload in HTML](https://datatracker.ietf.org/doc/html/rfc1867).
+
+</details>
+
 ## CGI
 
 <details>

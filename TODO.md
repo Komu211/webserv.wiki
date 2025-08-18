@@ -121,7 +121,7 @@ Unlike NGINX, there is no `http` context for Webserv. `server` directives must b
 >   resource. If the media type remains unknown, the recipient SHOULD
 >   treat it as type "application/octet-stream".
 
-Also see [Form-based File Upload in HTML](https://datatracker.ietf.org/doc/html/rfc1867).
+Also see [Form-based File Upload in HTML](https://datatracker.ietf.org/doc/html/rfc1867) and [Returning Values from Forms: multipart/form-data](https://datatracker.ietf.org/doc/html/rfc7578).
 
 </details>
 

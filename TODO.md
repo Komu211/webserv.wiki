@@ -156,7 +156,7 @@ When CGI is enabled, the server does this:
 * For DELETE:
   * The URI represent the path to resource that needs to be deleted.
   * We can for example allow deleting only for files that are in the directory set as `upload_store`.
-  * So `HTTP/1.1 DELETE /uploads/photo123.jpg` is a valid request (if the file exists), but `HTTP/1.1 DELETE /` or `HTTP/1.1 DELETE /uploads` should get error.
+  * So `DELETE /uploads/photo123.jpg HTTP/1.1` is a valid request (if the file exists), but `DELETE / HTTP/1.1` or `DELETE /uploads HTTP/1.1` should get error.
 
 ### Current status
 
